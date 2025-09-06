@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokémon Card Tracker — AI Scan</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title">
+      <h1>Pokémon Card Tracker (AI Scan)</h1>
+      <p>Snap or upload a card photo — AI will try to identify the card for you.</p>
+    </div>
+    <div class="actions">
+      <button id="refreshBtn">Refresh Prices</button>
+      <button id="exportBtn">Export</button>
+      <label class="import-label">
+        <input id="importInput" type="file" accept="application/json" hidden>
+        <span>Import</span>
+      </label>
+      <button id="apiKeyBtn">API Key</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card add-card">
+      <h2>Add a Card</h2>
+
+      <div class="field">
+        <label>Photo or scan</label>
+        <div class="row gap">
+          <label class="file-label">
+            <input id="fileInput" type="file" accept="image/*" hidden>
+            <span>Upload</span>
+          </label>
+          <button id="cameraBtn">Camera</button>
+          <button id="scanBtn">Scan (AI)</button>
+        </div>
+        <div id="photoPreview" class="photo-preview hidden"></div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label>Card name</label>
+          <input id="nameInput" placeholder="e.g., Charizard" />
+        </div>
+        <div class="field">
+          <label>No.</label>
+          <input id="numberInput" placeholder="e.g., 4/102" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Set</label>
+        <input id="setInput" placeholder="e.g., Base Set" />
+      </div>
+
+      <button id="addBtn" class="primary">Add to Collection</button>
+      <p class="hint">Tip: Use <b>Scan (AI)</b> to auto-fill name/set/number. You must set OPENAI_API_KEY in Vercel environment variables.</p>
+    </section>
+
+    <section class="card portfolio">
+      <div class="portfolio-header">
+        <h2>Portfolio</h2>
+        <div class="total">Total value: <b id="totalValue">—</b></div>
+      </div>
+      <div id="cards" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <!-- Simple modal for API keys -->
+  <dialog id="apiDialog">
+    <form method="dialog" class="dialog-form">
+      <h3>API Keys</h3>
+      <p>Set your PokémonTCG.io key (optional) for price lookups. OpenAI key must be set in Vercel env for scanning.</p>
+      <input id="pokemonKeyInput" placeholder="PokémonTCG.io API key (optional)" />
+      <div class="row gap end">
+        <button value="cancel">Cancel</button>
+        <button id="saveApiBtn" class="primary" value="default">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Minimal camera overlay -->
+  <dialog id="cameraDialog">
+    <div class="camera-wrap">
+      <video id="cameraVideo" autoplay playsinline></video>
+      <div class="row gap end">
+        <button id="cameraCancel">Cancel</button>
+        <button id="cameraSnap" class="primary">Snap</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <small>Built as a static site + Vercel serverless scan endpoint.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
